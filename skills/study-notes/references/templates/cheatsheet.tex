@@ -1,0 +1,128 @@
+%!TEX program = xelatex
+% Cheatsheet Preset — multi-column, dense tables, minimal prose
+\documentclass[10pt,a4paper]{ctexart}
+
+\usepackage[top=1.2cm, bottom=1.2cm, left=1.5cm, right=1.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[version=4]{mhchem}
+\usepackage{hyperref}
+\usepackage{array,booktabs,multirow}
+\usepackage[table,dvipsnames]{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{multicol}
+\usepackage{fancyhdr}
+
+% --- Colors ---
+\definecolor{primary}{HTML}{1F4E79}
+\definecolor{secondary}{HTML}{2E75B6}
+\definecolor{tableheader}{HTML}{1F4E79}
+\definecolor{tablerow}{HTML}{EBF0F7}
+
+% --- Compact formatting ---
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlist{nosep,leftmargin=*,itemsep=1pt,topsep=2pt}
+
+\titleformat{\section}{\large\bfseries\color{primary}}{}{0em}{}
+\titlespacing{\section}{0pt}{4pt}{2pt}
+\titleformat{\subsection}{\normalsize\bfseries\color{secondary}}{}{0em}{}
+\titlespacing{\subsection}{0pt}{3pt}{1pt}
+
+% --- Page style ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}\textbf{<TITLE> — 速查表}}
+\fancyhead[R]{\small\color{gray}\today}
+\fancyfoot[C]{\small\color{gray}\thepage}
+\renewcommand{\headrule}{{\color{primary}\hrule width\headwidth height 0.4pt}}
+
+% --- Custom commands ---
+\newcommand{\smiles}[1]{\texttt{\footnotesize #1}}
+\newcommand{\tbl}[3]{
+\begin{table}[htbp]
+\centering
+\caption{#1}
+\rowcolors{2}{tablerow}{white}
+\begin{tabular}{#2}
+\toprule
+\rowcolor{tableheader}\color{white}\bfseries #3 \\
+\midrule
+% data rows
+\bottomrule
+\end{tabular}
+\end{table}
+}
+
+\begin{document}
+
+% --- Title ---
+\begin{center}
+{\LARGE\bfseries\color{primary} <DOCUMENT TITLE>}\\[2pt]
+{\normalsize\color{gray} 速查表 · \today}
+\end{center}
+\vspace{-8pt}
+{\color{primary}\hrule width\textwidth height 0.8pt}
+
+% --- Multi-column content ---
+\begin{multicols}{2}
+
+% ============================================
+\section{第1章  章节名}
+
+\subsection{核心公式}
+
+\begin{table}[htbp]
+\centering
+\rowcolors{2}{tablerow}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{5cm}}
+\toprule
+\rowcolor{tableheader}\color{white}\bfseries 公式 & \color{white}\bfseries 说明 \\
+\midrule
+$E = mc^2$ & 质能方程，$E$能量，$m$质量，$c$光速 \\
+$F = ma$ & 牛顿第二定律 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{关键概念}
+\begin{itemize}
+  \item \textbf{概念1}：一句话定义
+  \item \textbf{概念2}：一句话定义
+  \item \textbf{概念3}：一句话定义
+\end{itemize}
+
+% ============================================
+\section{第2章  章节名}
+
+\subsection{分类与对比}
+
+\begin{table}[htbp]
+\centering
+\rowcolors{2}{tablerow}{white}
+\begin{tabular}{>{\centering\arraybackslash}p{2.2cm}>{\centering\arraybackslash}p{2.2cm}>{\centering\arraybackslash}p{3cm}}
+\toprule
+\rowcolor{tableheader}\color{white}\bfseries 类型 & \color{white}\bfseries 特点 & \color{white}\bfseries 适用场景 \\
+\midrule
+A类 & 特点A & 场景A \\
+B类 & 特点B & 场景B \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{操作步骤}
+\begin{enumerate}
+  \item 步骤一：简要说明
+  \item 步骤二：简要说明
+  \item 步骤三：简要说明
+\end{enumerate}
+
+\end{multicols}
+
+% --- Footer note ---
+\vfill
+\begin{center}
+{\tiny\color{gray} 本速查表仅供参考，详细内容请查阅教材及课堂笔记。}
+\end{center}
+
+\end{document}

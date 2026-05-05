@@ -1,0 +1,158 @@
+%!TEX program = xelatex
+% Exam Review Preset — compact, formula boxes, exercises
+\documentclass[12pt,a4paper]{ctexart}
+
+\usepackage[top=2cm, bottom=2cm, left=2.2cm, right=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[version=4]{mhchem}
+\usepackage{graphicx,tikz}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{array,booktabs}
+\usepackage[table,dvipsnames]{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+% --- Colors ---
+\definecolor{primary}{HTML}{1F4E79}
+\definecolor{secondary}{HTML}{2E75B6}
+\definecolor{accent}{HTML}{4A8BC2}
+\definecolor{tableheader}{HTML}{1F4E79}
+\definecolor{tablerow}{HTML}{F2F7FB}
+\definecolor{formulabg}{HTML}{EEF3F9}
+\definecolor{exercisebg}{HTML}{FFF8F0}
+\definecolor{keypointbg}{HTML}{F0FFF0}
+
+% --- Section formatting ---
+\titleformat{\section}{\Large\bfseries\color{primary}}{}{0em}{}
+\titlespacing{\section}{0pt}{10pt}{6pt}
+\titleformat{\subsection}{\large\bfseries\color{secondary}}{}{0em}{}
+\titlespacing{\subsection}{0pt}{8pt}{4pt}
+
+% --- Page style ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small\color{gray}\textit{<TITLE> — 考前复习}}
+\fancyfoot[C]{\small\color{gray}—\ \thepage\ —}
+\renewcommand{\headrule}{{\color{primary}\hrule width\headwidth height 0.5pt}}
+
+% --- Custom boxes ---
+\newtcolorbox{formulabox}{
+  colback=formulabg, colframe=primary, arc=4pt, boxrule=0.8pt,
+  before skip=10pt, after skip=10pt,
+  title=\textbf{核心公式速查},
+  fonttitle=\small\color{primary}
+}
+
+\newtcolorbox{exercisebox}{
+  colback=exercisebg, colframe=orange!50!black, arc=4pt, boxrule=0.8pt,
+  before skip=10pt, after skip=10pt,
+  title=\textbf{思考题},
+  fonttitle=\small\color{orange!50!black},
+  breakable
+}
+
+\newtcolorbox{keypointbox}{
+  colback=keypointbg, colframe=green!50!black, arc=4pt, boxrule=0.8pt,
+  before skip=8pt, after skip=8pt,
+  title=\textbf{\large ⚠ 考点},
+  fonttitle=\small\color{green!50!black}
+}
+
+% --- Custom commands ---
+\newcommand{\eq}[2]{\begin{equation}#1 \label{eq:#2}\end{equation}}
+\newcommand{\smiles}[1]{\texttt{\small #1}}
+
+\begin{document}
+
+% ============================================
+% COMPACT COVER
+% ============================================
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+{\Huge\bfseries\color{primary} <COURSE TITLE> \par}
+\vspace{0.3cm}
+{\Large\itshape\color{gray} 考前复习笔记 \par}
+\vspace{0.2cm}
+{\normalsize\color{gray} \today \par}
+\vspace{1cm}
+{\color{primary}\rule{0.5\textwidth}{0.5pt}\par}
+\vspace{0.8cm}
+{\large\color{darkgray}
+考纲覆盖章节： \\
+第一章 \quad 第二章 \quad 第三章 \quad \ldots \par}
+\vspace{0.5cm}
+{\normalsize\color{gray}
+本笔记涵盖核心考点、公式速查与典型习题 \par}
+\vfill
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ============================================
+% CHAPTER TEMPLATE
+% ============================================
+\section{第X章  章节标题}
+
+\begin{keypointbox}
+本章重点掌握：(1) 概念A的定义与计算；(2) 方法B的流程；(3) 公式C的应用条件。
+\end{keypointbox}
+
+\subsection{X.1  小节标题}
+
+\subsubsection{核心概念}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{概念一}：简练的定义，一句话说清楚。
+  \item \textbf{概念二}：配合关键公式或例子。
+\end{itemize}
+
+\begin{formulabox}
+\begin{align*}
+  \text{公式1} &= \frac{A}{B} \\
+  \text{公式2} &= C \cdot D
+\end{align*}
+\end{formulabox}
+
+\subsection{X.2  小节标题}
+
+% --- Comparison table ---
+\begin{table}[htbp]
+\centering
+\caption{对比表}
+\rowcolors{2}{tablerow}{white}
+\begin{tabular}{>{\centering\arraybackslash}p{3cm}>{\centering\arraybackslash}p{4cm}>{\centering\arraybackslash}p{4cm}}
+\toprule
+\rowcolor{tableheader}\color{white}\bfseries 项目 & \color{white}\bfseries 方案A & \color{white}\bfseries 方案B \\
+\midrule
+特性1 & ... & ... \\
+特性2 & ... & ... \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% --- Exercises ---
+\begin{exercisebox}
+\begin{enumerate}[leftmargin=*,itemsep=6pt]
+  \item 解释题：为什么XXX？请从原理和应用两个层面作答。
+  \item 计算题：给定条件A和B，计算C的值。
+  \item 设计题：如果需要实现目标X，你会如何选择Y？说明理由。
+  \item 对比题：比较方法M和N的优缺点，并各举一个适用场景。
+\end{enumerate}
+\end{exercisebox}
+
+\newpage
+
+% ============================================
+% REFERENCES
+% ============================================
+\section*{参考资料}
+\addcontentsline{toc}{section}{参考资料}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item 教材/参考书信息
+\end{enumerate}
+
+\end{document}

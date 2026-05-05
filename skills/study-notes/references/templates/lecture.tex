@@ -1,0 +1,171 @@
+%!TEX program = xelatex
+% Lecture Notes Preset — full paragraphs, detailed structure
+\documentclass[12pt,a4paper]{ctexart}
+
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.8cm, right=2.8cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[version=4]{mhchem}
+\usepackage{graphicx,tikz,pgfplots}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{array,booktabs,multirow,makecell}
+\usepackage[table,dvipsnames]{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{amsthm}
+\usepackage{listings}
+
+% --- Code for SMILES/InChI ---
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{gray},
+  backgroundcolor=\color{gray!5},
+  aboveskip=6pt, belowskip=6pt
+}
+
+% --- Colors ---
+\definecolor{primary}{HTML}{1F4E79}
+\definecolor{secondary}{HTML}{2E75B6}
+\definecolor{accent}{HTML}{4A8BC2}
+\definecolor{tableheader}{HTML}{1F4E79}
+\definecolor{tablerow}{HTML}{F2F7FB}
+\definecolor{notebg}{HTML}{FFFBE6}
+\definecolor{tipbg}{HTML}{F0FFF0}
+
+% --- Section formatting ---
+\titleformat{\section}{\Large\bfseries\color{primary}}{}{0em}{}
+\titlespacing{\section}{0pt}{18pt}{12pt}
+\titleformat{\subsection}{\large\bfseries\color{secondary}}{}{0em}{}
+\titlespacing{\subsection}{0pt}{14pt}{8pt}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{accent}}{}{0em}{}
+\titlespacing{\subsubsection}{0pt}{10pt}{6pt}
+
+% --- Page style ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small\color{gray}\textit{<TITLE>}}
+\fancyfoot[C]{\small\color{gray}—\ \thepage\ —}
+\renewcommand{\headrule}{{\color{primary}\hrule width\headwidth height 0.5pt}}
+
+% --- Theorem environments ---
+\newtheorem{definition}{定义}[section]
+\newtheorem{theorem}{定理}[section]
+\newtheorem{example}{例}[section]
+
+% --- Custom commands ---
+\newcommand{\eq}[2]{\begin{equation}#1 \label{eq:#2}\end{equation}}
+\newcommand{\smiles}[1]{\lstinline[basicstyle=\ttfamily\small\color{teal}]!#1!}
+\newcommand{\pkg}[1]{\texttt{#1}}
+\newcommand{\keyword}[1]{\textbf{\color{primary}#1}}
+
+% --- Note box ---
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+\newtcolorbox{tipbox}{
+  colback=tipbg, colframe=green!40!black, arc=3pt, boxrule=0.5pt,
+  before skip=8pt, after skip=8pt,
+  title=\textbf{小贴士},
+  fonttitle=\small
+}
+
+\begin{document}
+
+% ============================================
+% COVER PAGE
+% ============================================
+\begin{titlepage}
+\centering
+\vspace*{4cm}
+{\Huge\bfseries\color{primary} <COURSE TITLE> \par}
+\vspace{0.4cm}
+{\Large\itshape\color{gray} <ENGLISH SUBTITLE> \par}
+\vspace{0.3cm}
+{\large\color{gray} \today \par}
+\vspace{1cm}
+{\color{primary}\rule{0.6\textwidth}{0.5pt}\par}
+\vspace{1cm}
+{\large\color{darkgray}
+第一章  XXX \\
+第二章  XXX \\
+第三章  XXX \\
+\ldots \par}
+\vfill
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ============================================
+% CHAPTER TEMPLATE
+% ============================================
+\section{第X章  章节标题}
+
+\subsection{X.1  小节标题}
+
+[正文第一段：全面介绍该小节的核心概念，提供背景和动机。至少 3-4 句话。]
+
+[正文第二段：深入展开概念的具体内容，可以配合公式、图表或例子。]
+
+[正文第三段：讨论相关应用、局限性或与前文知识的联系。]
+
+% --- A definition ---
+\begin{definition}
+  这是\keyword{核心概念}的正式定义。定义应该精确且完整。
+\end{definition}
+
+\subsubsection{一级子话题}
+\begin{itemize}[leftmargin=*,itemsep=3pt]
+  \item \textbf{要点一}：详细解释，至少一句话。
+  \item \textbf{要点二}：详细解释。
+  \item \textbf{要点三}：详细解释。
+\end{itemize}
+
+% --- A formula ---
+\eq{\text{Activity} = f(x_1, x_2, \ldots, x_n)}{example}
+
+% --- A tip box ---
+\begin{tipbox}
+在实际应用中，注意 [容易出错/混淆的点]。
+\end{tipbox}
+
+\subsection{X.2  小节标题}
+
+[同样保持 2-3 段有实质内容的文字。]
+
+% --- Comparison table ---
+\begin{table}[htbp]
+\centering
+\caption{表格标题}
+\rowcolors{2}{tablerow}{white}
+\begin{tabular}{>{\centering\arraybackslash}p{3cm}>{\centering\arraybackslash}p{4cm}>{\centering\arraybackslash}p{4cm}}
+\toprule
+\rowcolor{tableheader}\color{white}\bfseries 列一 & \color{white}\bfseries 列二 & \color{white}\bfseries 列三 \\
+\midrule
+数据 A1 & 数据 A2 & 数据 A3 \\
+数据 B1 & 数据 B2 & 数据 B3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% --- Exercise (optional, 1-2 per chapter) ---
+\subsection*{思考题}
+\begin{enumerate}[leftmargin=*,itemsep=4pt]
+  \item [解释题……]
+  \item [判断题……]
+\end{enumerate}
+
+\newpage
+
+% ============================================
+% REFERENCES
+% ============================================
+\section*{参考资料}
+\addcontentsline{toc}{section}{参考资料}
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+  \item 作者. \textit{书名/论文标题}, 出版社/期刊, 年份.
+  \item Author. \textit{Title}. Publisher/Journal, Year.
+\end{enumerate}
+
+\end{document}

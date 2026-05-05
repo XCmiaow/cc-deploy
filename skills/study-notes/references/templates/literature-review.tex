@@ -1,0 +1,180 @@
+%!TEX program = xelatex
+% Literature Review Preset — abstract, comparative tables, thematic analysis
+\documentclass[12pt,a4paper]{ctexart}
+
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.8cm, right=2.8cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[version=4]{mhchem}
+\usepackage{graphicx,tikz}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{array,booktabs,multirow,makecell}
+\usepackage[table,dvipsnames]{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{abstract}
+\usepackage{csquotes}
+
+% --- Colors ---
+\definecolor{primary}{HTML}{1F4E79}
+\definecolor{secondary}{HTML}{2E75B6}
+\definecolor{accent}{HTML}{4A8BC2}
+\definecolor{tableheader}{HTML}{1F4E79}
+\definecolor{tablerow}{HTML}{F2F7FB}
+
+% --- Section formatting ---
+\titleformat{\section}{\Large\bfseries\color{primary}}{}{0em}{}
+\titlespacing{\section}{0pt}{18pt}{10pt}
+\titleformat{\subsection}{\large\bfseries\color{secondary}}{}{0em}{}
+\titlespacing{\subsection}{0pt}{14pt}{8pt}
+
+% --- Page style ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small\color{gray}\textit{<TITLE> — 文献综述}}
+\fancyfoot[C]{\small\color{gray}—\ \thepage\ —}
+\renewcommand{\headrule}{{\color{primary}\hrule width\headwidth height 0.5pt}}
+
+% --- Custom ---
+\newcommand{\smiles}[1]{\texttt{\small #1}}
+
+\renewcommand{\abstractname}{\large\color{primary} 摘要}
+\renewcommand{\abstracttextfont}{\normalsize}
+
+\begin{document}
+
+% ============================================
+% TITLE PAGE
+% ============================================
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+{\Huge\bfseries\color{primary} <REVIEW TITLE> \par}
+\vspace{0.4cm}
+{\Large\itshape\color{gray} A Literature Review \par}
+\vspace{0.3cm}
+{\normalsize\color{gray} \today \par}
+\vspace{1.5cm}
+
+% Abstract on title page
+\begin{minipage}{0.85\textwidth}
+\centering
+\begin{abstract}
+\noindent
+本综述系统回顾了 \ldots 领域的研究进展。通过检索 <DATABASE> 数据库，
+共纳入 <N> 篇文献进行分析。综述围绕 <THEME 1>、<THEME 2>、<THEME 3>
+三个主题展开，总结了当前研究的主要发现、方法学进展及存在的不足。
+最后对该领域的未来发展方向进行了展望。
+\end{abstract}
+\end{minipage}
+
+\vfill
+{\normalsize\color{gray}
+\textbf{关键词：} 关键词1，关键词2，关键词3，关键词4 \par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ============================================
+\section{引言}
+
+\subsection{研究背景}
+
+[介绍该领域的研究背景和重要性。2-3 段。]
+
+\subsection{综述范围与方法}
+
+本综述聚焦于 \ldots，通过以下数据库进行文献检索：
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{数据库}：PubMed / Web of Science / Scopus / CNKI / \ldots
+  \item \textbf{时间范围}：20XX 年 — 20XX 年
+  \item \textbf{检索策略}：[描述关键词和布尔检索式]
+  \item \textbf{纳入标准}：[筛选标准]
+  \item \textbf{最终纳入}：共 N 篇文献
+\end{itemize}
+
+\subsection{文献概览}
+
+\begin{table}[htbp]
+\centering
+\caption{纳入文献的年份分布}
+\rowcolors{2}{tablerow}{white}
+\begin{tabular}{>{\centering\arraybackslash}p{3cm}>{\centering\arraybackslash}p{3cm}>{\centering\arraybackslash}p{3cm}}
+\toprule
+\rowcolor{tableheader}\color{white}\bfseries 年份 & \color{white}\bfseries 文献数量 & \color{white}\bfseries 主要研究主题 \\
+\midrule
+2020--2022 & XX & 主题A, 主题B \\
+2023--2024 & XX & 主题C, 方法D \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\newpage
+
+% ============================================
+\section{<THEME 1>}
+
+\subsection{研究现状}
+
+[对该主题的相关文献进行综合分析。2-3 段。每段围绕一个子主题或一项关键研究展开。]
+
+\subsection{关键方法对比}
+
+\begin{table}[htbp]
+\centering
+\caption{方法对比}
+\rowcolors{2}{tablerow}{white}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{2.8cm}}
+\toprule
+\rowcolor{tableheader}\color{white}\bfseries 方法 & \color{white}\bfseries 优点 & \color{white}\bfseries 局限性 & \color{white}\bfseries 代表性文献 \\
+\midrule
+方法A & ... & ... & Author (Year) \\
+方法B & ... & ... & Author (Year) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{小结}
+
+[对该主题的核心发现进行简练总结。1 段。]
+
+\newpage
+
+% ============================================
+\section{<THEME 2>}
+% [类似结构，根据实际文献调整]
+
+\newpage
+
+% ============================================
+\section{研究不足与未来方向}
+
+\subsection{当前研究的局限性}
+
+\begin{enumerate}[leftmargin=*,itemsep=4pt]
+  \item [局限性一]
+  \item [局限性二]
+  \item [局限性三]
+\end{enumerate}
+
+\subsection{未来研究方向}
+
+\begin{itemize}[leftmargin=*,itemsep=3pt]
+  \item 方向一：\ldots
+  \item 方向二：\ldots
+\end{itemize}
+
+\newpage
+
+% ============================================
+\section*{参考文献}
+\addcontentsline{toc}{section}{参考文献}
+
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+  \item Author A, Author B. \textit{Title}. \textbf{Journal}, Year, Volume, Pages. DOI: \ldots
+  \item Author C, Author D. \textit{Title}. \textbf{Journal}, Year, Volume, Pages. DOI: \ldots
+\end{enumerate}
+
+\end{document}
