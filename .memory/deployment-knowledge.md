@@ -1,6 +1,6 @@
 # Claude Code 一键部署知识库
 
-> 最后更新: 2026-05-05
+> 最后更新: 2026-05-05（v2.1 — 修复 deploy.bat 两个 bug）
 > 目标：中国大陆 Windows 环境，零 VPN 完成 Claude Code 全功能部署
 
 ---
@@ -107,6 +107,18 @@
 - **解决**: 从系统环境变量删除 `ANTHROPIC_API_KEY`（`reg delete`），只保留在 settings.json 中
 - **教训**: settings.json 的 env 段足以让 Claude Code 使用 Key，不需要 setx
 
+### 11. `%errorLevel%` 在 cmd 块内不更新
+- **现象**: Claude Code 安装成功后脚本仍然报 "install failed" 并退出
+- **根因**: cmd 的 `if ()` 块在解析时一次性展开所有 `%变量%`，内部嵌套的 `if %errorLevel% neq 0` 拿的是外层 `where claude` 的结果（非零），即使 `npm install -g` 成功了也进入失败分支
+- **解决**: 改用 `!errorLevel!`（延迟扩展）
+- **教训**: 在 `setlocal enabledelayedexpansion` 的 bat 文件中，`if ( ... )` 块内的 `%errorLevel%` 必须换成 `!errorLevel!`
+
+### 12. Node.js MSI 安装后 npm 找不到（已修复）
+- **现象**: MSI 静默装完 Node.js 后，`npm config set registry` 和 `npm install -g` 静默失败
+- **根因**: MSI 更新了系统 PATH，但当前 cmd 进程缓存了旧的 PATH，找不到 npm
+- **解决**: `for /f "tokens=2*" %a in ('reg query ... /v Path') do set "PATH=%b;%PATH%"` 刷新 PATH
+- **教训**: 任何 MSI/winget 安装后都要刷新 PATH，deploy.ps1 用 `$env:Path = [Environment]::GetEnvironmentVariable(...)` 正确处理了这个
+
 ---
 
 ## 一次部署完成清单
@@ -145,6 +157,8 @@
 - [ ] 交互模式 `claude` → 不弹出区域检测错误
 - [ ] 能正常发送消息并收到回复
 - [ ] Git Bash shell 正确继承环境变量
+- [ ] 重新部署时不报 "install failed" 错误（`!errorLevel!` 修复）
+- [ ] Node.js 全新安装后 npm 命令能正常执行（PATH 刷新修复）
 
 ---
 

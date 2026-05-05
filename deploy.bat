@@ -54,6 +54,8 @@ if %errorLevel% neq 0 (
         )
         echo [..] Installing Node.js (silent) ...
         msiexec /i "%TEMP%\node-install.msi" /qn
+        :: Refresh PATH so npm is available in this session
+        for /f "tokens=2*" %%a in ('reg query "HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Environment" /v Path 2^>nul') do set "PATH=%%b;%PATH%"
     )
     call npm config set registry %NPM_REGISTRY%
     echo [OK] Node.js installed, npm mirror configured
@@ -67,7 +69,7 @@ echo [2/6] Installing Claude Code ...
 where claude >nul 2>&1
 if %errorLevel% neq 0 (
     call npm install -g @anthropic-ai/claude-code
-    if %errorLevel% neq 0 (
+    if !errorLevel! neq 0 (
         echo [!!] Claude Code install failed
         pause
         exit /b 1
