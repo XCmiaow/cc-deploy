@@ -40,21 +40,27 @@ try {
     Log-OK "Node.js $nodeVer"
     npm config set registry https://registry.npmmirror.com 2>$null
 } catch {
-    Log-Do "下载 Node.js $NODE_VER（NPMMirror 镜像）..."
-    $installer = "$env:TEMP\node-install.msi"
-    try {
-        Invoke-WebRequest -Uri $NODE_URL -OutFile $installer -UseBasicParsing
-    } catch {
-        Log-Do "NPMMirror 下载失败，尝试备用镜像 ..."
-        Invoke-WebRequest -Uri $NODE_MIRROR -OutFile $installer -UseBasicParsing
+    # Try winget first (faster, native Windows)
+    Log-Do "尝试 winget 安装 Node.js ..."
+    $wingetResult = winget install OpenJS.NodeJS.LTS --accept-source-agreements --accept-package-agreements 2>&1
+    $nodeOk = $LASTEXITCODE -eq 0
+    if (-not $nodeOk) {
+        Log-Do "winget 不可用，下载 Node.js $NODE_VER（NPMMirror 镜像）..."
+        $installer = "$env:TEMP\node-install.msi"
+        try {
+            Invoke-WebRequest -Uri $NODE_URL -OutFile $installer -UseBasicParsing
+        } catch {
+            Log-Do "NPMMirror 下载失败，尝试备用镜像 ..."
+            Invoke-WebRequest -Uri $NODE_MIRROR -OutFile $installer -UseBasicParsing
+        }
+        if (-not (Test-Path $installer)) {
+            Log-Fail "下载失败，请手动安装: https://nodejs.org"
+            Read-Host "按回车退出"
+            exit 1
+        }
+        Log-Do "安装 Node.js（静默）..."
+        Start-Process msiexec.exe -Wait -ArgumentList "/i `"$installer`" /qn"
     }
-    if (-not (Test-Path $installer)) {
-        Log-Fail "下载失败"
-        Read-Host "按回车退出"
-        exit 1
-    }
-    Log-Do "安装 Node.js（静默）..."
-    Start-Process msiexec.exe -Wait -ArgumentList "/i `"$installer`" /qn"
     $env:Path = [Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + [Environment]::GetEnvironmentVariable("Path", "User")
     npm config set registry https://registry.npmmirror.com
     Log-OK "Node.js 安装完成"
@@ -131,21 +137,27 @@ try {
     $gitVer = git --version
     Log-OK "$gitVer"
 } catch {
-    Log-DO "下载 Git $GIT_VER（GitHub）..."
-    $gitInstaller = "$env:TEMP\$GIT_EXE"
-    try {
-        Invoke-WebRequest -Uri $GIT_URL -OutFile $gitInstaller -UseBasicParsing
-    } catch {
-        Log-Do "GitHub 下载失败，尝试清华镜像 ..."
-        Invoke-WebRequest -Uri $GIT_MIRROR -OutFile $gitInstaller -UseBasicParsing
+    # Try winget first
+    Log-Do "尝试 winget 安装 Git ..."
+    $wingetResult = winget install Git.Git --accept-source-agreements --accept-package-agreements 2>&1
+    $gitOk = $LASTEXITCODE -eq 0
+    if (-not $gitOk) {
+        Log-Do "winget 不可用，下载 Git $GIT_VER ..."
+        $gitInstaller = "$env:TEMP\$GIT_EXE"
+        try {
+            Invoke-WebRequest -Uri $GIT_URL -OutFile $gitInstaller -UseBasicParsing
+        } catch {
+            Log-Do "GitHub 下载失败，尝试清华镜像 ..."
+            Invoke-WebRequest -Uri $GIT_MIRROR -OutFile $gitInstaller -UseBasicParsing
+        }
+        if (-not (Test-Path $gitInstaller)) {
+            Log-Fail "Git 下载失败，请手动安装: https://git-scm.com/download/win"
+            Read-Host "按回车退出"
+            exit 1
+        }
+        Log-Do "安装 Git $GIT_VER（静默）..."
+        Start-Process $gitInstaller -Wait -ArgumentList "/VERYSILENT /NORESTART /SUPPRESSMSGBOXES"
     }
-    if (-not (Test-Path $gitInstaller)) {
-        Log-Fail "Git 下载失败，请手动安装: https://git-scm.com/download/win"
-        Read-Host "按回车退出"
-        exit 1
-    }
-    Log-Do "安装 Git $GIT_VER（静默）..."
-    Start-Process $gitInstaller -Wait -ArgumentList "/VERYSILENT /NORESTART /SUPPRESSMSGBOXES"
     # 刷新 PATH
     $env:Path = [Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + [Environment]::GetEnvironmentVariable("Path", "User")
     Log-OK "Git for Windows 安装完成"
@@ -185,23 +197,29 @@ Write-Host "============================================" -ForegroundColor Cyan
 Write-Host "  部署完成！" -ForegroundColor Green
 Write-Host ""
 Write-Host "  首次使用前："
-Write-Host "  1. 编辑 settings.json，将 ${API_KEY} 替换为真实 API Key："
-Write-Host "     notepad $env:USERPROFILE\.claude\settings.json"
+Write-Host "  运行 switch-provider.ps1 选择 API 提供商并填入 Key："
+Write-Host "     PowerShell: scripts\switch-provider.ps1"
+Write-Host "     或双击:     scripts\switch-provider.bat"
 Write-Host ""
-Write-Host "  2. 关闭此窗口，重新打开终端后执行："
+Write-Host "  然后关闭此窗口，重新打开终端执行："
 Write-Host "     cd ~/claude-workspace"
 Write-Host "     claude"
 Write-Host ""
-Write-Host "  API 中转已默认配置为 DeepSeek"
-Write-Host "  如需更换提供商，编辑 ANTHROPIC_BASE_URL"
+Write-Host "  支持切换的 API 提供商："
+Write-Host "  1. DeepSeek (deepseek-v4-flash)    4. SiliconFlow (Qwen2.5-Coder)"
+Write-Host "  2. Zhipu GLM (glm-4.7)            5. Moonshot/Kimi (kimi-k2)"
+Write-Host "  3. MiniMax (MiniMax-M2.7)          6. Volcengine Coding"
 Write-Host ""
-Write-Host "  [B站 Cookie 配置]"
-Write-Host "  双击 scripts/setup-bilibili-cookie.bat"
+Write-Host "  默认使用 DeepSeek（settings.json 已配置好 Base URL）"
+Write-Host ""
+Write-Host "  [其他功能]"
+Write-Host "  B站配置: 双击 scripts\setup-bilibili-cookie.bat"
+Write-Host "  技能更新: python scripts\prepare-deploy-package.py"
 Write-Host ""
 Write-Host "  [排错]"
-Write-Host "  区域限制 -> 检查 .claude.json 是否有 hasCompletedOnboarding: true"
-Write-Host "  未登录   -> 检查 settings.json 是否有 ANTHROPIC_AUTH_TOKEN"
-Write-Host "  API 异常 -> 检查 ANTHROPIC_BASE_URL 是否能联通"
+Write-Host "  区域限制  -> .claude.json 有 hasCompletedOnboarding: true"
+Write-Host "  未登录    -> settings.json 有 ANTHROPIC_AUTH_TOKEN"
+Write-Host "  API 异常  -> 检查 ANTHROPIC_BASE_URL 是否能联通"
 Write-Host "============================================" -ForegroundColor Cyan
 
 $startNow = Read-Host "是否现在启动 Claude Code？(Y/N)"

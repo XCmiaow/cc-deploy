@@ -25,3 +25,11 @@ _适用于文档处理、编程、数据分析、学习辅助等通用场景。_
 1. 编辑 `%USERPROFILE%\.claude\settings.json`，将 `${API_KEY}` 替换为你的 API Key
 2. 关闭终端重新打开，运行 `claude`
 3. 如需 B站功能，双击运行 `scripts/setup-bilibili-cookie.bat`
+
+<!-- MEMORY:START -->
+# cc-deploy
+
+_Last updated: 2026-05-05 | 0 active memories, 0 total_
+
+_For deeper context, use memory_search, memory_related, or memory_ask tools._
+<!-- MEMORY:END -->

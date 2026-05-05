@@ -38,19 +38,23 @@ echo.
 echo [1/6] Checking Node.js ...
 where node >nul 2>&1
 if %errorLevel% neq 0 (
-    echo [..] Downloading Node.js %NODE_VER% ...
-    curl -L -o "%TEMP%\node-install.msi" "%NODE_URL%"
-    if %errorLevel% neq 0 (
-        echo [..] NPMMirror failed, trying CDN mirror ...
-        curl -L -o "%TEMP%\node-install.msi" "%NODE_MIRROR%"
+    echo [..] Trying winget install (fastest)...
+    winget install OpenJS.NodeJS.LTS --accept-source-agreements --accept-package-agreements >nul 2>&1
+    if !errorLevel! neq 0 (
+        echo [..] winget unavailable, downloading Node.js %NODE_VER% ...
+        curl -L -o "%TEMP%\node-install.msi" "%NODE_URL%"
+        if !errorLevel! neq 0 (
+            echo [..] NPMMirror failed, trying CDN mirror ...
+            curl -L -o "%TEMP%\node-install.msi" "%NODE_MIRROR%"
+        )
+        if not exist "%TEMP%\node-install.msi" (
+            echo [!!] Node.js download failed
+            pause
+            exit /b 1
+        )
+        echo [..] Installing Node.js (silent) ...
+        msiexec /i "%TEMP%\node-install.msi" /qn
     )
-    if not exist "%TEMP%\node-install.msi" (
-        echo [!!] Node.js download failed
-        pause
-        exit /b 1
-    )
-    echo [..] Installing Node.js (silent) ...
-    msiexec /i "%TEMP%\node-install.msi" /qn
     call npm config set registry %NPM_REGISTRY%
     echo [OK] Node.js installed, npm mirror configured
 ) else (
@@ -119,20 +123,25 @@ echo [OK] Workspace CLAUDE.md deployed
 echo [4/6] Checking Git for Windows ...
 where git >nul 2>&1
 if %errorLevel% neq 0 (
-    echo [..] Downloading Git %GIT_VER% ...
-    curl -L -o "%TEMP%\%GIT_EXE%" "%GIT_URL%"
-    if %errorLevel% neq 0 (
-        echo [..] GitHub download failed, trying Tsinghua mirror ...
-        curl -L -o "%TEMP%\%GIT_EXE%" "%GIT_MIRROR%"
+    echo [..] Trying winget install (fastest)...
+    winget install Git.Git --accept-source-agreements --accept-package-agreements >nul 2>&1
+    where git >nul 2>&1
+    if !errorLevel! neq 0 (
+        echo [..] winget unavailable, downloading Git %GIT_VER% ...
+        curl -L -o "%TEMP%\%GIT_EXE%" "%GIT_URL%"
+        if !errorLevel! neq 0 (
+            echo [..] GitHub download failed, trying Tsinghua mirror ...
+            curl -L -o "%TEMP%\%GIT_EXE%" "%GIT_MIRROR%"
+        )
+        if not exist "%TEMP%\%GIT_EXE%" (
+            echo [!!] Git download failed
+            echo [!!] Install Git manually: https://git-scm.com/download/win
+            pause
+            exit /b 1
+        )
+        echo [..] Installing Git (silent) ...
+        "%TEMP%\%GIT_EXE%" /VERYSILENT /NORESTART /SUPPRESSMSGBOXES
     )
-    if not exist "%TEMP%\%GIT_EXE%" (
-        echo [!!] Git download failed
-        echo [!!] Install Git manually: https://git-scm.com/download/win
-        pause
-        exit /b 1
-    )
-    echo [..] Installing Git (silent) ...
-    "%TEMP%\%GIT_EXE%" /VERYSILENT /NORESTART /SUPPRESSMSGBOXES
     echo [OK] Git for Windows installed
 ) else (
     for /f "tokens=*" %%i in ('git --version') do echo [OK] %%i
